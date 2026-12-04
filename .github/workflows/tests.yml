@@ -1,0 +1,29 @@
+name: Login tests
+
+on:
+  workflow_dispatch:          # "Run workflow" button on GitHub
+  push:
+    branches: [main]          # every push to main
+  schedule:
+    - cron: "30 3 * * 1-5"    # weekdays 09:15 Nepal time (03:30 UTC)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run pytest -v
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          USER_EMAIL: ${{ secrets.USER_EMAIL }}
+          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+          OTP_CODE: ${{ secrets.OTP_CODE }}
+          USER_DISPLAY_NAME: ${{ secrets.USER_DISPLAY_NAME }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failure-screenshots-and-traces
+          path: reports/
