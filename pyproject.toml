@@ -11,3 +11,4 @@ dependencies = [
     "pytest-playwright>=0.10.0",
     "python-dotenv>=1.2.4",
 ]
+
