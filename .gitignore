@@ -1,6 +1,7 @@
+
 # Python-generated files
 __pycache__/
-*.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
@@ -8,8 +9,13 @@ wheels/
 
 # Virtual environments
 .venv/
-.env/
-__pycache__/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Testing
 .pytest_cache/
 reports/
-.env/
