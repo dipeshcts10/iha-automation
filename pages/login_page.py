@@ -33,7 +33,7 @@ class LoginPage:
 
     # ---------- actions ----------
     def open(self):
-        self.page.goto(self.URL)
+        self.page.goto(self.URL, wait_until="domcontentloaded")
         expect(self.email_input).to_be_visible(timeout=SLOW)
 
     def enter_credentials(self, email: str, password: str):
